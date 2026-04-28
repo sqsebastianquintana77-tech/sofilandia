@@ -1,0 +1,245 @@
+/* ============================================
+   SOFILANDIA — CINEMATIC DESIGN SYSTEM
+   ============================================ */
+
+/* --- PALETTE --- */
+:root {
+  --cacao:      #442C23;
+  --cacao-deep: #2A1A12;
+  --beige:      #E8E0D2;
+  --cream:      #F4EEDA;
+  --magenta:    #E03A96;
+  --magenta-glow: rgba(224, 58, 150, 0.25);
+  --gold:       #B38D4F;
+  --gold-light: #D4AC72;
+  --white:      #FFFFFF;
+
+  /* Semantic */
+  --bg:         var(--cacao);
+  --text:       var(--beige);
+  --accent:     var(--magenta);
+  --highlight:  var(--gold);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Outfit', system-ui, sans-serif;
+
+  /* Easing */
+  --ease-cinematic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-bounce:    cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --- RESET --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cacao-deep);
+  color: var(--beige);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- TYPOGRAPHY SCALE --- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* --- SCROLL REVEAL SYSTEM --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s var(--ease-cinematic), transform 0.8s var(--ease-cinematic);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+.reveal-delay-5 { transition-delay: 0.65s; }
+
+/* --- GLOBAL UTILITIES --- */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  position: relative;
+}
+
+/* --- CTA BUTTON --- */
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--magenta);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 1rem 2.5rem;
+  border-radius: 60px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-bounce), box-shadow 0.3s ease;
+  text-decoration: none;
+}
+
+.cta-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  border-radius: 60px;
+}
+
+.cta-primary:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 10px 40px var(--magenta-glow);
+}
+
+.cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  color: var(--beige);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  border-radius: 60px;
+  border: 1px solid rgba(232, 224, 210, 0.3);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+  text-decoration: none;
+}
+
+.cta-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(179, 141, 79, 0.08);
+}
+
+/* --- ACCENT LINE --- */
+.accent-line {
+  display: block;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--magenta), var(--gold));
+  border-radius: 2px;
+  animation: lineGrow 1.2s var(--ease-cinematic) 1.4s forwards;
+}
+
+@keyframes lineGrow {
+  to { width: 72px; }
+}
+
+/* --- FLOATING WHATSAPP --- */
+.whatsapp-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+  animation: floatPulse 3s ease-in-out infinite;
+  transition: transform 0.3s var(--ease-bounce);
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.12);
+}
+
+.whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+  fill: white;
+}
+
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0); box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4); }
+  50%       { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5); }
+}
+
+/* --- NOISE TEXTURE OVERLAY --- */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
